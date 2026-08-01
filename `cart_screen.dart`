@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+
+class CartScreen extends StatelessWidget {
+  final List<Map> cart;
+  const CartScreen({super.key, required this.cart});
+
+  @override
+  Widget build(BuildContext context) {
+    int total = cart.fold(0, (sum, item) => sum + (item['price'] as int));
+    
+    return Scaffold(
+      appBar: AppBar(title: const Text('السلة'), backgroundColor: const Color(0xFFFF5722)),
+      body: cart.isEmpty 
+        ? const Center(child: Text('السلة فاضية'))
+        : Column(
+            children: [
+              Expanded(
+                child: ListView(
+                  children: cart.map((item) => ListTile(
+                    title: Text(item['name']),
+                    trailing: Text('${item['price']} جنيه'),
+                  )).toList(),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Text('الإجمالي: $total جنيه', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFFF5722), minimumSize: const Size(300, 50)),
+                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('تم ارسال الطلب'))),
+                child: const Text('تأكيد الطلب', style: TextStyle(color: Colors.white)),
+              ),
+              const SizedBox(height: 20)
+            ],
+          ),
+    );
+  }
+}
